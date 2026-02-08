@@ -1,0 +1,34 @@
+{
+  "id": "twilio-sms",
+  "channels": ["twilio-sms"],
+  "name": "Twilio SMS",
+  "description": "Two-way SMS conversations via Twilio",
+  "version": "0.1.0",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enabled": { "type": "boolean" },
+      "accountSid": { "type": "string" },
+      "authToken": { "type": "string" },
+      "phoneNumber": { "type": "string", "pattern": "^\\+[1-9]\\d{1,14}$" },
+      "webhookPort": { "type": "integer", "minimum": 1, "maximum": 65535 },
+      "webhookPath": { "type": "string" },
+      "publicUrl": { "type": "string" },
+      "dmPolicy": { "type": "string", "enum": ["pairing", "allowlist", "open", "disabled"] },
+      "allowFrom": { "type": "array", "items": { "type": "string" } },
+      "textChunkLimit": { "type": "integer", "minimum": 1 },
+      "statusCallbackPath": { "type": "string" }
+    }
+  },
+  "uiHints": {
+    "accountSid": { "label": "Twilio Account SID" },
+    "authToken": { "label": "Twilio Auth Token", "sensitive": true },
+    "phoneNumber": { "label": "Twilio Phone Number", "placeholder": "+15551234567" },
+    "webhookPort": { "label": "Webhook Port" },
+    "webhookPath": { "label": "Webhook Path" },
+    "publicUrl": { "label": "Public URL", "placeholder": "https://example.ngrok.io" },
+    "dmPolicy": { "label": "DM Policy" },
+    "allowFrom": { "label": "Allow From (phone numbers)" }
+  }
+}

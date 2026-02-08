@@ -1,0 +1,45 @@
+{
+  "name": "openclaw-twilio-sms",
+  "version": "0.1.0",
+  "description": "OpenClaw channel plugin for Twilio SMS — two-way SMS conversations",
+  "type": "module",
+  "main": "index.ts",
+  "scripts": {
+    "test": "node --experimental-vm-modules node_modules/.bin/jest --coverage",
+    "test:watch": "node --experimental-vm-modules node_modules/.bin/jest --watch",
+    "build": "tsc",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": ["openclaw", "twilio", "sms", "channel", "plugin"],
+  "author": "Dan Mestas",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/danmestas/openclaw-twilio-sms.git"
+  },
+  "openclaw": {
+    "extensions": ["./index.ts"],
+    "channel": {
+      "id": "twilio-sms",
+      "label": "Twilio SMS",
+      "selectionLabel": "Twilio SMS",
+      "docsPath": "/channels/twilio-sms",
+      "docsLabel": "twilio-sms",
+      "blurb": "Two-way SMS via Twilio REST API.",
+      "aliases": ["sms"],
+      "order": 80
+    },
+    "install": {
+      "npmSpec": "openclaw-twilio-sms",
+      "localPath": ".",
+      "defaultChoice": "local"
+    }
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.0",
+    "@types/node": "^22.0.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.0",
+    "typescript": "^5.7.0"
+  }
+}
